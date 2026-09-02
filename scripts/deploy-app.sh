@@ -55,14 +55,25 @@ APP_TAG="$TAG" docker compose -f "$COMPOSE_FILE" up -d --no-deps app
 
 # Health check: 30 attempts × 3s = 90s timeout
 echo "[deploy-app] Waiting for health check at $HEALTH_URL ..."
+healthy=0
 for i in $(seq 1 30); do
     if curl -sf "$HEALTH_URL" >/dev/null 2>&1; then
-        echo "[deploy-app] Healthy after ${i} attempt(s). Done."
-        exit 0
+        echo "[deploy-app] Healthy after ${i} attempt(s)."
+        healthy=1
+        break
     fi
     sleep 3
 done
 
-echo "[deploy-app] ERROR: health check timed out after 90s" >&2
-docker compose -f "$COMPOSE_FILE" logs --tail=50 app >&2
-exit 1
+if [[ $healthy -ne 1 ]]; then
+    echo "[deploy-app] ERROR: health check timed out after 90s" >&2
+    docker compose -f "$COMPOSE_FILE" logs --tail=50 app >&2
+    exit 1
+fi
+
+if ! docker image prune -af --filter "until=168h"; then
+    echo "[deploy-app] WARNING: failed to prune unused Docker images" >&2
+fi
+
+echo "[deploy-app] Done."
+exit 0
