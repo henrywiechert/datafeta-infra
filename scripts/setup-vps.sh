@@ -77,11 +77,10 @@ echo "  Added $DEPLOY_USER to docker group"
 
 # ── Step 3: Create directories ───────────────────────────────────────────────
 echo "=== Step 3: Directories ==="
-mkdir -p "$INFRA_DIR" "$DATA_DIR/snapshots" "$DATA_DIR/demo-datasets"
+mkdir -p "$INFRA_DIR" "$DATA_DIR/snapshots"
 chown -R "$DEPLOY_USER:$DEPLOY_USER" "$INFRA_DIR" "$DATA_DIR"
 echo "  $INFRA_DIR"
 echo "  $DATA_DIR/snapshots"
-echo "  $DATA_DIR/demo-datasets"
 
 # ── Step 4: Clone infra repo ─────────────────────────────────────────────────
 echo "=== Step 4: Infra repo ==="
@@ -143,23 +142,15 @@ Next manual steps (in order):
        GitHub → your profile → Packages → data-slicer → Package settings → Change visibility → Public
        GitHub → your profile → Packages → datafeta-website → Package settings → Change visibility → Public
 
-  5. Edit $INFRA_DIR/.env:
-       - set CLICKHOUSE_DEMO_PASSWORD to a real secret
-       - adjust CLICKHOUSE_DEMO_DATASET_DIR if you want a non-default host path
-       - adjust CLICKHOUSE_DEMO_DATABASES if needed
+  5. Review $INFRA_DIR/.env (the defaults work as they are).
 
   6. First deploy (pull images and start containers):
        sudo -u deploy docker compose -f $INFRA_DIR/docker-compose.prod.yml pull
        sudo -u deploy docker compose -f $INFRA_DIR/docker-compose.prod.yml up -d
 
-  7. Bootstrap ClickHouse demo access (idempotent):
-       sudo -u deploy $INFRA_DIR/scripts/bootstrap-clickhouse-demo.sh
-
-  8. Verify:
+  7. Verify:
        curl http://127.0.0.1:8100/api/v1/health   # should return {"status":"ok",...}
        curl http://127.0.0.1:8101/                 # should return website HTML
-       sudo -u deploy docker compose -f $INFRA_DIR/docker-compose.prod.yml exec -T clickhouse clickhouse-client --query "SHOW DATABASES"
-       sudo -u deploy docker compose -f $INFRA_DIR/docker-compose.prod.yml exec -T clickhouse ls -la /var/lib/clickhouse/user_files/demo-datasets
        curl https://app.datafeta.io/api/v1/health  # after certbot
        curl https://datafeta.io/                   # after certbot
 
