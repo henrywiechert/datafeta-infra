@@ -139,7 +139,7 @@ Next manual steps (in order):
        certbot --nginx -d datafeta.io -d www.datafeta.io -d app.datafeta.io
 
   4. Make the GHCR packages public (or configure Docker login):
-       GitHub → your profile → Packages → data-slicer → Package settings → Change visibility → Public
+       GitHub → your profile → Packages → datafeta → Package settings → Change visibility → Public
        GitHub → your profile → Packages → datafeta-website → Package settings → Change visibility → Public
 
   5. Review $INFRA_DIR/.env (the defaults work as they are).

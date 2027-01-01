@@ -1,14 +1,14 @@
 # datafeta-infra — VPS infrastructure for datafeta.io
 #
 # Repos:
-#   app:     https://github.com/henrywiechert/data-slicer
+#   app:     https://github.com/henrywiechert/datafeta
 #   website: https://github.com/henrywiechert/datafeta-website
 #   infra:   https://github.com/henrywiechert/datafeta-infra  (this repo)
 #
 # VPS layout:
 #   /opt/datafeta-infra/        ← this repo, cloned on the VPS
 #   /opt/datafeta-data/
-#     snapshots/                ← persistent DataSlicer snapshot storage
+#     snapshots/                ← persistent DataFeta snapshot storage
 #
 # Host services: Nginx (TLS termination + reverse proxy), certbot (Let's Encrypt)
 # Containers:    app (port 8100), website (port 8101)
