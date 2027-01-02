@@ -1,7 +1,7 @@
 # Production Docker Compose — datafeta.io
 #
 # Services:
-#   app         ghcr.io/henrywiechert/data-slicer                 FastAPI + React frontend
+#   app         ghcr.io/henrywiechert/datafeta                    FastAPI + React frontend
 #   website     ghcr.io/henrywiechert/datafeta-website            nginx:alpine static site
 #
 # Ports are bound to 127.0.0.1 only.
@@ -10,7 +10,7 @@
 
 services:
   app:
-    image: ghcr.io/henrywiechert/data-slicer:${APP_TAG:-latest}
+    image: ghcr.io/henrywiechert/datafeta:${APP_TAG:-latest}
     container_name: datafeta-app
     restart: unless-stopped
     environment:
